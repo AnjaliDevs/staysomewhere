@@ -21,17 +21,6 @@ Stay Somewhere is a full-stack hotel and room booking application. It consists o
 
 The two frontend applications never connect directly to MongoDB. They communicate only with the shared backend API.
 
-## Deploying to Vercel
-
-Deploy the three directories as separate Vercel projects from this repository:
-
-1. Create a project with **Root Directory** `backend`. Set `MONGODB_URI`, `JWT_SECRET` (at least 32 bytes), `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `CORS_ORIGINS` in its Production environment. `CORS_ORIGINS` is a comma-separated list of the exact guest and admin site origins, such as `https://your-site.vercel.app,https://your-admin.vercel.app`.
-2. Create a project with **Root Directory** `frontend`. Set `VITE_API_BASE_URL` to the backend deployment origin, for example `https://your-api.vercel.app` (no trailing slash or `/api`).
-3. Create a project with **Root Directory** `admin` and set the same `VITE_API_BASE_URL`.
-4. Redeploy the frontends after setting their environment variables. Seed the production MongoDB database once by running `npm run seed` from `backend` with its production `MONGODB_URI`.
-
-The frontend projects include Vercel rewrites for client-side routes. Production authentication cookies require HTTPS. For reliable cookie support across deployments, use frontend and API hostnames under the same custom domain (for example, `stay.example.com` and `api.example.com`); browser privacy settings may block cookies between unrelated `vercel.app` domains.
-
 ## Core Features
 
 - Search active rooms by location, room type, guest capacity, price, rating, and amenities.
